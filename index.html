@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy 21st, Aish 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDAFE0;--plum:#4a1342;--rose:#d6338a;--blush:#ffd9f1;--glass:rgba(255,255,255,.42);--line:rgba(255,255,255,.7)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--plum);font-family:'Quicksand',sans-serif;overflow:hidden;
+background-image:radial-gradient(circle at 15% 20%,#ffd0f2 0,transparent 40%),radial-gradient(circle at 85% 80%,#f59ad6 0,transparent 45%),radial-gradient(circle at 80% 10%,#fff0fb 0,transparent 30%)}
+.script{font-family:'Great Vibes',cursive}.serif{font-family:'Playfair Display',serif}
+#floaters{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#floaters span{position:absolute;bottom:-60px;animation:rise linear infinite;opacity:.0;filter:drop-shadow(0 4px 6px rgba(214,51,138,.3))}
+@keyframes rise{0%{transform:translateY(0) rotate(0) scale(.8);opacity:0}10%{opacity:.9}90%{opacity:.8}100%{transform:translateY(-115vh) rotate(360deg) scale(1.1);opacity:0}}
+/* splash */
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg);transition:opacity .9s,transform .9s;text-align:center;padding:24px;
+background-image:radial-gradient(circle at 50% 40%,#fff0fb,transparent 55%)}
+#splash.gone{opacity:0;transform:scale(1.15);pointer-events:none}
+.env{width:min(260px,70vw);aspect-ratio:1.4;position:relative;cursor:pointer;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(120,20,90,.35))}
+.env i{position:absolute;inset:0;background:linear-gradient(135deg,#fff,#ffc8ea);border-radius:14px;border:2px solid #fff}
+.env b{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(160deg,#ff8fcf,#d6338a);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0;transform-origin:top;transition:transform .8s}
+.env em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:44px;font-style:normal;z-index:3;animation:beat 1.2s infinite}
+.env:hover b{transform:rotateX(180deg)}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+@keyframes beat{50%{transform:translate(-50%,-50%) scale(1.25)}}
+#splash h1{font-size:clamp(38px,9vw,64px);color:var(--rose);font-weight:400}
+#splash p{font-size:15px;opacity:.8}
+.btn{border:0;cursor:pointer;font:600 16px 'Quicksand';padding:14px 28px;border-radius:999px;background:linear-gradient(135deg,#ff6fc0,#d6338a);color:#fff;box-shadow:0 10px 24px rgba(214,51,138,.45);transition:transform .2s}
+.btn:hover{transform:translateY(-3px) scale(1.04)}.btn.ghost{background:#fff;color:var(--rose);box-shadow:0 8px 18px rgba(120,20,90,.2)}
+/* pages */
+.page{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px 110px;text-align:center;overflow-y:auto}
+.page.on{display:flex;animation:pg .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes pg{from{opacity:0;transform:scale(.94) translateY(30px);filter:blur(8px)}}
+.card{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1.5px solid var(--line);border-radius:34px 34px 34px 8px;padding:28px 26px;box-shadow:0 24px 50px rgba(120,20,90,.22),inset 0 1px 0 #fff;max-width:520px;width:100%}
+h2{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:clamp(26px,6vw,36px);margin-bottom:12px}
+.big{font-size:clamp(70px,20vw,130px);line-height:.95;color:var(--rose);text-shadow:0 6px 0 #fff,0 14px 30px rgba(214,51,138,.4)}
+.hero-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(18px,4.5vw,24px);margin:6px 0 4px}
+.tag{display:inline-block;background:#fff;color:var(--rose);padding:6px 16px;border-radius:999px;font-weight:600;font-size:14px;margin:10px 0;box-shadow:0 6px 14px rgba(120,20,90,.15)}
+.age{display:inline-block;animation:spin 6s ease-in-out infinite}
+@keyframes spin{50%{transform:rotate(-6deg) scale(1.06)}}
+/* distance */
+.route{position:relative;height:90px;margin:18px 0;display:flex;justify-content:space-between;align-items:center;font-size:38px}
+.route:before{content:"";position:absolute;left:44px;right:44px;top:50%;border-top:3px dotted var(--rose)}
+.plane{position:absolute;top:calc(50% - 22px);left:44px;font-size:30px;animation:fly 4s ease-in-out infinite}
+@keyframes fly{0%{left:44px}100%{left:calc(100% - 78px)}}
+.km{font-size:56px;color:var(--rose);font-family:'Playfair Display',serif;font-weight:600}
+/* cake */
+.cake{position:relative;width:200px;margin:10px auto 0;padding-top:70px}
+.cake .l{height:50px;border-radius:12px;position:relative;margin:0 auto;box-shadow:inset 0 -8px 0 rgba(0,0,0,.06)}
+.l1{width:200px;background:#ff8fcf}.l2{width:150px;background:#fff;margin-top:-4px!important}
+.l2:before,.l1:before{content:"";position:absolute;left:0;right:0;top:0;height:16px;border-radius:12px 12px 20px 20px;background:repeating-radial-gradient(circle at 12px 0,#fff 0 11px,transparent 12px 24px)}
+.l1:before{background:repeating-radial-gradient(circle at 12px 0,#ffd9f1 0 11px,transparent 12px 24px)}
+.plate{width:240px;height:12px;background:#fff;border-radius:50%;margin:-2px auto 0;box-shadow:0 10px 20px rgba(120,20,90,.25)}
+.candles{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:34px}
+.candle{width:16px;height:48px;background:repeating-linear-gradient(45deg,#d6338a 0 6px,#fff 6px 12px);border-radius:4px;position:relative;font-style:normal}
+.flame{position:absolute;top:-26px;left:50%;width:14px;height:24px;margin-left:-7px;background:radial-gradient(#fff6a8,#ffb300);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:fl .25s infinite alternate;box-shadow:0 0 18px 6px rgba(255,200,0,.6);transition:.4s}
+.out .flame{opacity:0;transform:scale(0)}
+.smoke{position:absolute;top:-30px;left:50%;opacity:0}.out .smoke{animation:sm 1.8s}
+@keyframes fl{to{transform:scale(1.1,.92) rotate(3deg)}}@keyframes sm{0%{opacity:.8}100%{opacity:0;transform:translateY(-50px)}}
+.wish{min-height:48px;margin-top:14px;font-weight:600}
+/* letter */
+.letter p{margin:10px 0;line-height:1.7;font-size:16px;opacity:0;animation:ln .9s forwards}
+.page:not(.on) .letter p{animation:none}
+@keyframes ln{to{opacity:1}}
+.sign{font-size:38px;color:var(--rose);margin-top:8px}
+/* reasons */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:520px;width:100%}
+.flip{perspective:700px;height:130px;cursor:pointer}
+.flip div{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.flip.f div{transform:rotateY(180deg)}
+.flip span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;align-items:center;justify-content:center;padding:12px;font-size:14px;font-weight:600;border:1.5px solid #fff}
+.flip .a{background:linear-gradient(145deg,#ff9bd5,#d6338a);color:#fff;font-size:38px}
+.flip .b{background:#fff;transform:rotateY(180deg);color:var(--plum)}
+/* ragebait */
+.opts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px;min-height:60px;position:relative}
+#no{transition:left .25s,top .25s}
+.rb{margin-top:14px;font-weight:600;color:var(--rose);min-height:26px}
+/* dock */
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:6px;padding:8px 10px;background:rgba(255,255,255,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1.5px solid #fff;border-radius:999px;box-shadow:0 14px 34px rgba(120,20,90,.3);opacity:0;pointer-events:none;transition:opacity .8s}
+#dock.on{opacity:1;pointer-events:auto}
+#dock button{width:46px;height:46px;border-radius:50%;border:0;background:transparent;font-size:22px;cursor:pointer;transition:.25s}
+#dock button.act{background:linear-gradient(135deg,#ff8fcf,#d6338a);transform:translateY(-8px) scale(1.12);box-shadow:0 8px 16px rgba(214,51,138,.5)}
+#music{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:30;width:46px;height:46px;border-radius:50%;border:1.5px solid #fff;background:rgba(255,255,255,.6);font-size:20px;cursor:pointer;display:none;box-shadow:0 8px 18px rgba(120,20,90,.25)}
+#music.spin{animation:rot 4s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.made{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));left:16px;z-index:30;font-size:13px;font-weight:600;background:rgba(255,255,255,.6);padding:6px 14px;border-radius:999px;display:none}
+.conf{position:fixed;top:-20px;z-index:60;pointer-events:none;animation:cf 2.8s linear forwards}
+@keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- 🎵 MUSIC: put your song file next to this html and name it song.mp3 (or change the name below) -->
+<audio id="song" src="song.mp3" loop preload="auto" autoplay></audio>
+
+<div id="floaters"></div>
+<div class="made" id="made">made with love by anushka 💗</div>
+<button id="music" title="music">🎵</button>
+
+<div id="splash">
+  <div class="env" id="open"><i></i><b></b><em>💗</em></div>
+  <h1 class="script">a little something for you, bbg</h1>
+  <p>tap the envelope to open 🎀</p>
+</div>
+
+<!-- PAGE 1 -->
+<section class="page" id="p0">
+  <div class="card">
+    <div class="script" style="font-size:30px;color:var(--rose)">happy birthday</div>
+    <div class="big script"><span class="age">21</span></div>
+    <div class="hero-sub">to my one and only bbg, Aish 🎀</div>
+    <div class="tag">10th October · the day the world got cuter ✨</div>
+    <p style="margin-top:8px;line-height:1.6">I made you a tiny corner of the internet.<br>Swipe through with the little dock below 💕</p>
+  </div>
+</section>
+
+<!-- PAGE 2: distance -->
+<section class="page" id="p1">
+  <div class="card">
+    <h2>1,556 km apart…</h2>
+    <div class="route"><span>👧🏻</span><span class="plane">✈️</span><span>👩🏻</span></div>
+    <div class="km"><span id="km">0</span> km</div>
+    <p style="margin-top:12px;line-height:1.7">That's how far you are from me, bbg. And somehow you're still the closest person to my heart 💗 Distance really said "try me" and lost.</p>
+    <div class="tag" style="margin-top:14px">I'd travel 1,556 km for your cake. and you. mostly cake 🍰</div>
+  </div>
+</section>
+
+<!-- PAGE 3: cake -->
+<section class="page" id="p2">
+  <div class="card">
+    <h2>make a wish, 21 🎂</h2>
+    <div class="cake" id="cake">
+      <div class="candles">
+        <i class="candle"><span class="flame"></span><span class="smoke">💨</span></i>
+        <i class="candle"><span class="flame"></span><span class="smoke">💨</span></i>
+      </div>
+      <div class="l l2"></div><div class="l l1"></div><div class="plate"></div>
+    </div>
+    <div class="wish" id="wish">close your eyes, wish big, then blow 💭</div>
+    <button class="btn" id="blow">Blow the candles 🕯️</button>
+  </div>
+</section>
+
+<!-- PAGE 4: letter -->
+<section class="page" id="p3">
+  <div class="card letter">
+    <h2>dear bbg,</h2>
+    <p style="animation-delay:.2s">21 looks so good on you. You're the kind of person who makes every boring day feel like a movie scene 🎬</p>
+    <p style="animation-delay:1s">Thank you for every random laugh, every late-night talk, and for always being my safe place. I love you so much, more than I ever say out loud.</p>
+    <p style="animation-delay:1.8s">I hope this year gives you everything you've been quietly wishing for. And if it forgets something, I'll personally deliver it 🎁</p>
+    <div class="sign script" style="animation-delay:2.6s">— forever yours, Anushka 💗</div>
+  </div>
+</section>
+
+<!-- PAGE 5: reasons -->
+<section class="page" id="p4">
+  <h2 style="margin-bottom:16px">why you're my fav (tap) 💌</h2>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- PAGE 6: ragebait -->
+<section class="page" id="p5">
+  <div class="card">
+    <h2>a very serious quiz 🧐</h2>
+    <p id="q" style="font-weight:600;line-height:1.6">Who is the best, most loyal, most iconic bestie in the world?</p>
+    <div class="opts" id="opts">
+      <button class="btn" id="yes">Anushka 😌</button>
+      <button class="btn ghost" id="no">Also Anushka</button>
+    </div>
+    <div class="rb" id="rb">(you can't pick wrong, trust me)</div>
+    <p style="margin-top:14px;font-size:13px;opacity:.75">fun fact: you're 21 now but I'm still your favourite person to annoy 🤭</p>
+  </div>
+</section>
+
+<!-- PAGE 7: final -->
+<section class="page" id="p6">
+  <div class="card">
+    <div class="script" style="font-size:54px;color:var(--rose);line-height:1.1">I love you,<br>bbg 💖</div>
+    <p style="margin:14px 0;line-height:1.7">Happy 21st birthday, Aish. May your year be soft, sweet and full of everything pink 🎀🌸🧁</p>
+    <button class="btn" id="boom">Send you a hug 🫂</button>
+    <p class="script" style="margin-top:18px;font-size:30px;color:var(--rose)">made with love by anushka 💗</p>
+  </div>
+</section>
+
+<nav id="dock"></nav>
+
+<script>
+const $=s=>document.querySelector(s), song=$('#song');
+const icons=['🏠','✈️','🎂','💌','🎀','🧐','💖'];
+const pages=[...document.querySelectorAll('.page')];
+const dock=$('#dock');
+icons.forEach((ic,i)=>{const b=document.createElement('button');b.textContent=ic;b.onclick=()=>go(i);dock.appendChild(b)});
+
+function go(i){
+  pages.forEach((p,n)=>p.classList.toggle('on',n===i));
+  [...dock.children].forEach((b,n)=>b.classList.toggle('act',n===i));
+  if(i===1)countKm();
+  if(i===3){const ps=pages[3].querySelectorAll('.letter p,.sign');ps.forEach(p=>{p.style.animation='none';p.offsetWidth;p.style.animation=''})}
+}
+
+/* floating emojis */
+const em=['💗','🎀','💖','🌸','✨','🧁','🦋','💕','🍓','🎂','🩷','🫧'];
+const fl=$('#floaters');
+for(let i=0;i<26;i++){const s=document.createElement('span');s.textContent=em[i%em.length];
+  s.style.left=Math.random()*100+'%';s.style.fontSize=(16+Math.random()*26)+'px';
+  s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*18)+'s';fl.appendChild(s)}
+
+/* open + music (autoplay starts on the first tap, which browsers allow) */
+function start(){
+  song.volume=.7;song.play().catch(()=>{});
+  $('#splash').classList.add('gone');dock.classList.add('on');
+  $('#music').style.display='block';$('#made').style.display='block';
+  $('#music').classList.add('spin');go(0);burst(30);
+}
+$('#open').onclick=start;$('#splash').addEventListener('click',start,{once:true});
+song.play().then(()=>{$('#music').classList.add('spin')}).catch(()=>{}); // tries to autoplay immediately
+$('#music').onclick=()=>{if(song.paused){song.play();$('#music').classList.add('spin')}else{song.pause();$('#music').classList.remove('spin')}};
+
+/* distance counter */
+function countKm(){const el=$('#km');let n=0;const t=setInterval(()=>{n+=Math.ceil((1556-n)/12);el.textContent=n.toLocaleString();if(n>=1556)clearInterval(t)},40)}
+
+/* confetti */
+function burst(n=60){const c=['💗','🎀','✨','🩷','🎉','🌸','#ff6fc0','#fff'];
+  for(let i=0;i<n;i++){const d=document.createElement('div');d.className='conf';const x=c[i%c.length];
+    if(x[0]==='#'){d.style.cssText+=`width:9px;height:14px;background:${x};border-radius:2px`}else{d.textContent=x;d.style.fontSize='22px'}
+    d.style.left=Math.random()*100+'vw';d.style.animationDuration=(2+Math.random()*2)+'s';d.style.animationDelay=Math.random()*.6+'s';
+    document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}}
+
+/* cake */
+$('#blow').onclick=()=>{$('#cake').classList.add('out');burst(70);
+  $('#wish').textContent='wish made! it WILL come true, I already told the universe 💫';$('#blow').style.display='none'};
+
+/* reasons */
+const why=['Your laugh fixes my worst days','You listen like it actually matters',"You're stylish without even trying","You're my safe place, always",'You make the ordinary feel special',"You're 21 and still my baby girl 🥹"];
+why.forEach(t=>{const f=document.createElement('div');f.className='flip';
+  f.innerHTML=`<div><span class="a">💗</span><span class="b">${t}</span></div>`;f.onclick=()=>f.classList.toggle('f');$('#grid').appendChild(f)});
+
+/* ragebait */
+const no=$('#no'),rb=$('#rb');let tries=0;
+const msgs=['hehe nice try 😏','are you SURE? 🥺','the button is scared of you','just say Anushka bbg 😭',"okay now you're just being rude 😌",'fine, both buttons say Anushka 💗'];
+function dodge(e){e&&e.preventDefault();tries++;rb.textContent=msgs[Math.min(tries-1,msgs.length-1)];
+  const box=$('#opts').getBoundingClientRect();no.style.position='absolute';
+  no.style.left=Math.random()*(box.width-140)+'px';no.style.top=(Math.random()*40-10)+'px';
+  if(tries>=6){no.textContent='Anushka 💗';no.style.position='static';no.onmouseenter=null;no.ontouchstart=null;no.onclick=win}}
+no.onmouseenter=dodge;no.ontouchstart=dodge;
+function win(){rb.textContent='correct!! knew you had taste 😌💖 (21 and still smart)';burst(50)}
+$('#yes').onclick=win;
+$('#boom').onclick=()=>burst(90);
+</script>
+</body>
+</html>
